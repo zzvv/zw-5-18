@@ -6,6 +6,7 @@
         <el-menu-item index="/admin/dashboard"><el-icon><DataLine /></el-icon><span>数据看板</span></el-menu-item>
         <el-menu-item index="/admin/users"><el-icon><User /></el-icon><span>用户管理</span></el-menu-item>
         <el-menu-item index="/admin/courses"><el-icon><Collection /></el-icon><span>课程管理</span></el-menu-item>
+        <el-menu-item index="/admin/grade-unlock"><el-icon><Unlock /></el-icon><span>成绩解锁审批</span></el-menu-item>
       </el-menu>
     </el-aside>
     <el-container>

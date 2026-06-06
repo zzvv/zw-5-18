@@ -35,7 +35,8 @@ const routes = [
       { path: '', redirect: '/admin/dashboard' },
       { path: 'dashboard', component: () => import('../views/admin/Dashboard.vue') },
       { path: 'users', component: () => import('../views/admin/Users.vue') },
-      { path: 'courses', component: () => import('../views/admin/Courses.vue') }
+      { path: 'courses', component: () => import('../views/admin/Courses.vue') },
+      { path: 'grade-unlock', component: () => import('../views/admin/GradeUnlock.vue') }
     ]
   }
 ]

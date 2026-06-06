@@ -43,7 +43,14 @@ def course_students(course_id: int, current_user: models.User = Depends(require_
                 "phone": student.phone,
                 "enrolled_at": e.enrolled_at,
                 "status": e.status,
-                "grade": grade.total_score if grade else None
+                "grade": grade.total_score if grade else None,
+                "grade_id": grade.id if grade else None,
+                "grade_status": grade.status if grade else None,
+                "regular_score": grade.regular_score if grade else None,
+                "midterm_score": grade.midterm_score if grade else None,
+                "final_score": grade.final_score if grade else None,
+                "total_score": grade.total_score if grade else None,
+                "gpa": grade.gpa if grade else None
             })
     return result
 

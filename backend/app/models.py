@@ -54,5 +54,19 @@ class Grade(Base):
     final_score = Column(DECIMAL(5, 2))
     total_score = Column(DECIMAL(5, 2))
     gpa = Column(DECIMAL(3, 2))
+    status = Column(Enum("draft", "published", "frozen"), default="draft")
+    published_at = Column(DateTime)
     created_at = Column(DateTime, default=datetime.now)
     updated_at = Column(DateTime, default=datetime.now, onupdate=datetime.now)
+
+class GradeUnlockRequest(Base):
+    __tablename__ = "grade_unlock_requests"
+    id = Column(Integer, primary_key=True, index=True)
+    grade_id = Column(Integer, ForeignKey("grades.id"), nullable=False)
+    requester_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    reason = Column(Text, nullable=False)
+    status = Column(Enum("pending", "approved", "rejected"), default="pending")
+    reviewer_id = Column(Integer, ForeignKey("users.id"))
+    review_reason = Column(Text)
+    reviewed_at = Column(DateTime)
+    created_at = Column(DateTime, default=datetime.now)

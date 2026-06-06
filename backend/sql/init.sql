@@ -51,8 +51,25 @@ CREATE TABLE IF NOT EXISTS grades (
   final_score DECIMAL(5,2),
   total_score DECIMAL(5,2),
   gpa DECIMAL(3,2),
+  status ENUM('draft','published','frozen') DEFAULT 'draft',
+  published_at DATETIME,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS grade_unlock_requests (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  grade_id INT NOT NULL,
+  requester_id INT NOT NULL,
+  reason TEXT NOT NULL,
+  status ENUM('pending','approved','rejected') DEFAULT 'pending',
+  reviewer_id INT,
+  review_reason TEXT,
+  reviewed_at DATETIME,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_grade_id (grade_id),
+  INDEX idx_requester_id (requester_id),
+  INDEX idx_status (status)
 );
 
 INSERT INTO users (username, password, real_name, student_id, role, is_active) VALUES
